@@ -75,18 +75,9 @@ export const getCategoriesAndDocuments = async () => {
    const q = query(collectionRef);
 
    const querySnapshot = await getDocs(q);
-   // => getDocs is the asynchronous ability to fetch the documents snapshots that we want
-   // they are now all encapsulated under querySnapshot
-   // querySnapshot.docs => gives an array of all the individual documents inside / the snapshots are the actual data themselves
-   // we can reduce off this array to end up with an object (data structure that we need to populate the application):
-   const categoryMap = querySnapshot.docs.reduce((acc, docSnapshot) => {
-      // destructure the values of the data of the doc snapshot:
-      const { title, items } = docSnapshot.data();
-      acc[title.toLowerCase()] = items;
-      return acc;
-   }, {});
-
-   return categoryMap;
+   return querySnapshot.docs.map((docSnapshot) => docSnapshot.data()); // => will give us back the categories as an array
+   // we will store the raw information from the API in our Redux store (array)
+   // then use selectors to transform it into the format we want
 };
 
 // -> Function that will take the data we are getting from the authentication service and store it inside of Firestore

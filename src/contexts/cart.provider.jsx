@@ -1,7 +1,7 @@
 import { useReducer } from 'react';
 import CartContext from './cart.context';
 
-import createAction from '../utils/reducer/reducer.utils';
+import { createAction } from '../utils/reducer/reducer.utils';
 
 const CART_ACTION_TYPES = {
    SET_CART_ITEMS: 'SET_CART_ITEMS',
