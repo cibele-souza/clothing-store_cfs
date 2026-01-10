@@ -1,4 +1,4 @@
-import { Fragment, useContext } from 'react';
+import { Fragment } from 'react';
 import { Outlet, Link } from 'react-router';
 import { useSelector } from 'react-redux';
 
@@ -7,8 +7,7 @@ import CartDropdown from '../../components/cart-dropdown/cart-dropdown.component
 
 import { selectCurrentUser } from '../../store/user/user.selector';
 
-import CartContext from '../../contexts/cart.context';
-
+import { selectIsCartOpen } from '../../store/cart/cart.selector';
 import { signOutUser } from '../../utils/firebase/firebase.utils';
 
 import {
@@ -21,8 +20,7 @@ import logo from '../../assets/crown.svg';
 
 const Navigation = () => {
    const currentUser = useSelector(selectCurrentUser);
-
-   const { isCartOpen } = useContext(CartContext);
+   const isCartOpen = useSelector(selectIsCartOpen);
 
    return (
       <Fragment>
