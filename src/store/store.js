@@ -1,10 +1,11 @@
 import { compose, createStore, applyMiddleware } from 'redux';
 import { persistStore, persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
 
 import logger from 'redux-logger'; // if you want to use redux-logger
 // import { loggerMiddleware } from './middleware/logger'; // if you want to use your own logger middleware
 
-import storage from 'redux-persist/lib/storage';
+import { thunk } from 'redux-thunk';
 
 import { rootReducer } from './root-reducer';
 
@@ -12,15 +13,16 @@ import { rootReducer } from './root-reducer';
 const persistConfig = {
    key: 'root', // means we want to start from the 'root' level
    storage, // variable = key name (same as storage: storage)
-   blacklist: ['user'], // reducer value that we don't want to persist (comes from root reducer)
+   whitelist: ['cart'], // reducer value that we don't want to persist (comes from root reducer)
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 //const middleWares = [loggerMiddleware]; // if you want to use your own logger middleware
-const middleWares = [process.env.NODE_ENV !== 'production' && logger].filter(
-   Boolean,
-);
+const middleWares = [
+   process.env.NODE_ENV !== 'production' && logger,
+   thunk,
+].filter(Boolean);
 
 // setting up Redux DevTools (in Chrome)
 const composedEnhancer =

@@ -74,6 +74,9 @@ export const getCategoriesAndDocuments = async () => {
    const collectionRef = collection(db, 'categories');
    const q = query(collectionRef);
 
+   // to test the thunk action with an error
+   // await Promise.reject(new Error('new error oops'));
+
    const querySnapshot = await getDocs(q);
    return querySnapshot.docs.map((docSnapshot) => docSnapshot.data()); // => will give us back the categories as an array
    // we will store the raw information from the API in our Redux store (array)
