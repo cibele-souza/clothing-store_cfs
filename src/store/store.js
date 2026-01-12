@@ -5,7 +5,8 @@ import storage from 'redux-persist/lib/storage';
 import logger from 'redux-logger'; // if you want to use redux-logger
 // import { loggerMiddleware } from './middleware/logger'; // if you want to use your own logger middleware
 
-import { thunk } from 'redux-thunk';
+import createSagaMiddleware from 'redux-saga';
+import { rootSaga } from './root-saga';
 
 import { rootReducer } from './root-reducer';
 
@@ -16,12 +17,15 @@ const persistConfig = {
    whitelist: ['cart'], // reducer value that we don't want to persist (comes from root reducer)
 };
 
+// Saga middleware
+const sagaMiddleware = createSagaMiddleware();
+
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 //const middleWares = [loggerMiddleware]; // if you want to use your own logger middleware
 const middleWares = [
    process.env.NODE_ENV !== 'production' && logger,
-   thunk,
+   sagaMiddleware,
 ].filter(Boolean);
 
 // setting up Redux DevTools (in Chrome)
@@ -42,5 +46,8 @@ export const store = createStore(
    undefined,
    composedEnhancers,
 );
+
+// After the store has been instantiated with the Saga middleware inside, run the Saga middleware:
+sagaMiddleware.run(rootSaga);
 
 export const persistor = persistStore(store);

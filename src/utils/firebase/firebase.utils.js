@@ -114,8 +114,9 @@ export const createUserDocumentFromAuth = async (userAuth, additionalInfo) => {
       }
    }
 
-   // true, user data exists -> return userDocRef
-   return userDocRef;
+   // Return the DocumentSnapshot so callers can use `.id` and `.data()`
+   const finalUserSnapshot = await getDoc(userDocRef);
+   return finalUserSnapshot;
 };
 
 // Creating the user with email and password -> create an authenticated user inside of our Firebase Authentication tab
@@ -136,3 +137,20 @@ export const signOutUser = async () => await signOut(auth);
 // Observer listener function
 export const onAuthStateChangedListener = (callback) =>
    onAuthStateChanged(auth, callback);
+
+// FUNCTIONS CREATED TO WORK WITH SAGA
+
+// Check if there is an active user that has been authenticated already
+// (Converting from an observable listener into a promise based function call)
+export const getCurrentUser = () => {
+   return new Promise((resolve, reject) => {
+      const unsubscribe = onAuthStateChanged(
+         auth,
+         (userAuth) => {
+            unsubscribe();
+            resolve(userAuth);
+         },
+         reject,
+      );
+   });
+};

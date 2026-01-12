@@ -15,19 +15,3 @@ export const fetchCategoriesSuccess = (categoriesArray) =>
 
 export const fetchCategoriesFailed = (error) =>
    createAction(CATEGORIES_ACTION_TYPES.FETCH_CATEGORIES_FAILED, error);
-
-// Create the thunk action (asynchronous)
-// Function that returns a function that gets a dispatch
-// async -> we want to be able to determine how we are fetching these categories,
-// what to do when it succeeds and what to do when it fails
-export const fetchCategoriesAsync = () => async (dispatch) => {
-   dispatch(fetchCategoriesStart());
-
-   try {
-      // bring getCategoriesAndDocuments from shop.component.jsx
-      const categoriesArray = await getCategoriesAndDocuments('categories');
-      dispatch(fetchCategoriesSuccess(categoriesArray));
-   } catch (error) {
-      dispatch(fetchCategoriesFailed(error));
-   }
-};
